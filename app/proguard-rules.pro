@@ -1,0 +1,1 @@
+# WinkIt ProGuard rules

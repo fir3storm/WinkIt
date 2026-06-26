@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WinkIt</string>
+    <string name="accessibility_service_description">WinkIt uses accessibility to lock your screen, navigate home, and force-stop apps when you perform a recorded gesture. No data is collected.</string>
+    <string name="monitoring_notification_title">WinkIt is watching for gestures</string>
+    <string name="monitoring_notification_text">Camera active for gesture detection. Tap to open app.</string>
+    <string name="channel_monitoring_name">Gesture monitoring</string>
+    <string name="channel_monitoring_desc">Shown while WinkIt monitors gestures in the background</string>
+    <string name="created_by">Created by Abhirup Guha</string>
+</resources>

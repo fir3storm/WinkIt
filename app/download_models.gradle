@@ -1,0 +1,29 @@
+def assetsDir = file("src/main/assets")
+assetsDir.mkdirs()
+
+def models = [
+    [
+        name: "face_landmarker.task",
+        url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+    ],
+    [
+        name: "hand_landmarker.task",
+        url: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+    ]
+]
+
+tasks.register("downloadModels") {
+    models.each { model ->
+        def outFile = new File(assetsDir, model.name)
+        if (!outFile.exists()) {
+            println "Downloading ${model.name}..."
+            new URL(model.url).withInputStream { input ->
+                outFile.withOutputStream { output -> output << input }
+            }
+        }
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("downloadModels")
+}
